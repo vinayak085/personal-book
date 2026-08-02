@@ -1,26 +1,117 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #F8F6F2;
+  --color-card: #FFFFFF;
+  --color-primary: #8B5E3C;
+  --color-primary-hover: #754f32;
+  --color-secondary: #D6B48C;
+  --color-text-main: #2C2C2C;
+  --color-muted: #777777;
+  --color-border: #ECE7E1;
+  --color-shelf-top: #F3ECE1;
+  --color-shelf-bottom: #E8DFCF;
+  --color-shelf-edge: #D1C6B4;
+  --color-shelf-highlight: #FCFbf9;
+  
+  --radius-3xl: 1.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --color-background: #1E1A16;
+  --color-card: #2C2621;
+  --color-primary: #B2825A;
+  --color-primary-hover: #CBA07D;
+  --color-secondary: #8E735B;
+  --color-text-main: #F3ECE1;
+  --color-muted: #A39689;
+  --color-border: #3A322C;
+  --color-shelf-top: #2D2722;
+  --color-shelf-bottom: #221D19;
+  --color-shelf-edge: #1A1612;
+  --color-shelf-highlight: #3D352F;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-main);
+  min-height: 100vh;
+}
+
+/* Form input styling */
+.custom-input {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  color: var(--color-text-main);
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.custom-input::placeholder {
+  color: var(--color-muted);
+}
+.custom-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(139, 94, 60, 0.15);
+}
+
+/* Primary buttons */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+  transition: all 0.2s ease-in-out;
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: 0 4px 12px rgba(139, 94, 60, 0.25);
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* Secondary buttons */
+.btn-secondary {
+  background-color: var(--color-card);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  transition: all 0.2s ease-in-out;
+}
+.btn-secondary:hover {
+  background-color: var(--color-border);
+}
+
+/* Realistic Shelf Styling */
+.shelf-base {
+  background: linear-gradient(to bottom, var(--color-shelf-top) 0%, var(--color-shelf-bottom) 100%);
+  border-top: 1px solid var(--color-shelf-highlight);
+  border-bottom: 2px solid var(--color-shelf-edge);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03), 0 8px 10px rgba(0,0,0,0.01);
+}
+
+/* Horizontal scrollbar styling for shelves */
+.shelf-scroll {
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+.shelf-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.shelf-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.shelf-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-shelf-edge);
+  border-radius: 10px;
+}
+.shelf-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary);
+}
+
+/* Hide scrollbar entirely when desired */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
